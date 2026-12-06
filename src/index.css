@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --midnight-bg: #050b16;
+  --midnight-surface: #091322;
+  --midnight-elevated: #101e33;
+  --alpine-green: #163c32;
+  --alpine-mid: #1f4f42;
+  --snow: #f8fafc;
+  --silver: #cbd5e1;
+  --icy-blue: #7cd4fd;
+  --icy-soft: #bae6fd;
+  --amber-warm: #f59e0b;
+  --amber-ember: #f97316;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--midnight-bg);
+  color: var(--snow);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--midnight-bg);
+  color: var(--snow);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial serif for large cinematic titles & quotes */
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Geometric architectural display for headings, labels & dates */
+.font-heading {
+  font-family: 'Space Grotesk', 'Manrope', sans-serif;
+}
+
+/* Subtle film-grain & noise overlay utility */
+.atmosphere-grain {
+  background-image: radial-gradient(rgba(203, 213, 225, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050b16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1d314d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
+
+/* Slow cloud drift animations (GPU-composited transform only) */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translate3d(4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4%, 1.5%, 0);
+  }
+  100% {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+/* Animated flowing dashes along mountain trail SVG */
+@keyframes trailDashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes floatCue {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 32s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloudDriftReverse 40s ease-in-out infinite;
+}
+
+.animate-trail-dash {
+  animation: trailDashFlow 2.6s linear infinite;
+}
+
+.animate-float-cue {
+  animation: floatCue 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-trail-dash,
+  .animate-float-cue {
+    animation: none;
+  }
+}
