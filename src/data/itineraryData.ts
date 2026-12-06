@@ -100,6 +100,7 @@ export const TRIP_META = {
   },
   footerQuoteLine1: 'Every journey creates a story.',
   footerQuoteLine2: "This one's ours.",
+  signature: 'by Raj Ghorpade',
   footerBrand: 'THE HIMALAYAN ESCAPE',
   footerDate: 'DECEMBER 2026',
 } as const;

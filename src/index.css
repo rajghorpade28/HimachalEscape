@@ -46,6 +46,11 @@ body {
   font-family: 'Space Grotesk', 'Manrope', sans-serif;
 }
 
+/* Handwritten editorial signature */
+.font-signature {
+  font-family: 'Dancing Script', 'Playfair Display', Georgia, cursive;
+}
+
 /* Subtle film-grain & noise overlay utility */
 .atmosphere-grain {
   background-image: radial-gradient(rgba(203, 213, 225, 0.08) 1px, transparent 1px);

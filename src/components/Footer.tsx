@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowUp, Mountain } from 'lucide-react';
 import { TRIP_META } from '../data/itineraryData';
 import AtmosphericParticles from './AtmosphericParticles';
+import AuthorSignature from './AuthorSignature';
 import ScenicImage from './ScenicImage';
 
 export default function Footer() {
@@ -58,6 +59,8 @@ export default function Footer() {
           <br />
           {TRIP_META.footerQuoteLine2}&rdquo;
         </blockquote>
+
+        <AuthorSignature variant="footer" />
 
         <div className="space-y-1 pt-1">
           <p className="font-heading text-xs sm:text-sm tracking-[0.28em] uppercase text-[#FBBF24] font-semibold">

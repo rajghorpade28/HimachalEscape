@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, Compass, MapPin, Navigation, RotateCcw } from 'lucide-react';
 import { TRIP_META } from '../data/itineraryData';
 import AtmosphericParticles from './AtmosphericParticles';
+import AuthorSignature from './AuthorSignature';
 import ScenicImage from './ScenicImage';
 import TripCountdown from './TripCountdown';
 
@@ -144,6 +145,16 @@ export default function HeroSection({ onOpenDay }: HeroSectionProps) {
         >
           {TRIP_META.subtitle}
         </motion.p>
+
+        {/* Author Signature */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.25 }}
+          className="mt-4"
+        >
+          <AuthorSignature variant="hero" />
+        </motion.div>
 
         {/* Animated Countdown */}
         <motion.div
