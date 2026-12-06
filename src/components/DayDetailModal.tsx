@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   CalendarDays,
@@ -27,8 +27,11 @@ export default function DayDetailModal({
   onClose,
   onSelectDay,
 }: DayDetailModalProps) {
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!day) return;
+    scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'auto' });
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -63,7 +66,7 @@ export default function DayDetailModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="expanded-day-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#030710]/85 backdrop-blur-lg overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-[#030710]/85 backdrop-blur-lg"
         >
           <motion.article
             key={day.day}
@@ -72,7 +75,7 @@ export default function DayDetailModal({
             exit={{ opacity: 0, scale: 0.96, y: 14 }}
             transition={{ type: 'spring', stiffness: 280, damping: 26 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl my-auto rounded-3xl bg-[#091322] border border-white/[0.1] shadow-[0_36px_110px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="relative w-full max-w-3xl max-h-[92dvh] sm:max-h-[90dvh] flex flex-col rounded-3xl bg-[#091322] border border-white/[0.1] shadow-[0_36px_110px_rgba(0,0,0,0.85)] overflow-hidden"
           >
             {/* Ambient destination color wash */}
             <div
@@ -81,49 +84,55 @@ export default function DayDetailModal({
               style={{ background: day.theme.ambientGradient }}
             />
 
-            {/* Large Destination Photograph Header with Contextual Atmosphere */}
-            <div className="relative h-60 sm:h-76 w-full overflow-hidden">
-              <ScenicImage
-                src={day.image}
-                alt={`${day.routeTitle} — ${day.date}`}
-                fallbackGradient={day.fallbackGradient}
-                className="w-full h-full scale-[1.02]"
-                loading="eager"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#091322] via-[#091322]/40 to-[#050B16]/45"
-              />
+            {/* Pinned Close (Cross) Button — stays accessible while scrolling on phones */}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close day itinerary"
+              className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-30 inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 rounded-full bg-[#050B16]/85 hover:bg-[#101E33] active:scale-95 text-white border border-white/25 px-2.5 sm:px-3.5 sm:py-1.5 text-xs font-semibold backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.6)] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <X size={20} className="sm:w-4 sm:h-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Close</span>
+            </button>
 
-              {/* Destination-specific particles (snow in Solang, embers in Kasol, gold in Amritsar) */}
-              <AtmosphericParticles
-                variant={day.theme.particleVariant}
-                className="z-10"
-              />
+            <div
+              ref={scrollContainerRef}
+              className="relative z-10 flex-1 overflow-y-auto overscroll-contain"
+            >
+              {/* Large Destination Photograph Header with Contextual Atmosphere */}
+              <div className="relative h-56 sm:h-76 w-full overflow-hidden">
+                <ScenicImage
+                  src={day.image}
+                  alt={`${day.routeTitle} — ${day.date}`}
+                  fallbackGradient={day.fallbackGradient}
+                  className="w-full h-full scale-[1.02]"
+                  loading="eager"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#091322] via-[#091322]/40 to-[#050B16]/45"
+                />
 
-              {/* Top controls inside photo header */}
-              <div className="relative z-20 flex items-center justify-between gap-3 p-4 sm:p-5">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#050B16]/75 backdrop-blur-md border border-white/10 px-3.5 py-1.5">
-                  <Mountain
-                    size={13}
-                    style={{ color: day.theme.accentHex }}
-                    aria-hidden="true"
-                  />
-                  <span className="font-heading text-[11px] uppercase tracking-[0.16em] text-[#E2E8F0]">
-                    {day.elevation} · {day.theme.moodLabel}
-                  </span>
+                {/* Destination-specific particles (snow in Solang, embers in Kasol, gold in Amritsar) */}
+                <AtmosphericParticles
+                  variant={day.theme.particleVariant}
+                  className="z-10"
+                />
+
+                {/* Top elevation badge inside photo header */}
+                <div className="relative z-20 flex items-center p-4 sm:p-5 pr-16 sm:pr-28">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#050B16]/75 backdrop-blur-md border border-white/10 px-3.5 py-1.5 max-w-full min-w-0">
+                    <Mountain
+                      size={13}
+                      className="shrink-0"
+                      style={{ color: day.theme.accentHex }}
+                      aria-hidden="true"
+                    />
+                    <span className="font-heading text-[11px] uppercase tracking-[0.16em] text-[#E2E8F0] truncate">
+                      {day.elevation} · {day.theme.moodLabel}
+                    </span>
+                  </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close day itinerary"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#050B16]/80 hover:bg-white/15 text-white border border-white/15 px-3 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  <X size={15} aria-hidden="true" />
-                  <span className="hidden sm:inline">Close</span>
-                </button>
-              </div>
 
               {/* Day number, date & destination title anchored over lower photo */}
               <div className="absolute z-20 bottom-5 left-5 right-5 sm:left-8 sm:right-8">
@@ -304,6 +313,7 @@ export default function DayDetailModal({
                   </button>
                 </div>
               </div>
+            </div>
             </div>
           </motion.article>
         </motion.div>
