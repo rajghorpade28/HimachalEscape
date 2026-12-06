@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import DayDetailModal from './components/DayDetailModal';
 import DestinationsShowcase from './components/DestinationsShowcase';
 import Footer from './components/Footer';
@@ -68,6 +69,8 @@ export default function App() {
           setExpandedDay(dayNum);
         }}
       />
+
+      <Analytics />
     </div>
   );
 }
